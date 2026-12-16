@@ -1,0 +1,28 @@
+[
+  {
+    "owner": "Іван",
+    "phone": "0000000000",
+    "age": 30,
+    "brand": "Toyota",
+    "model": "Camry",
+    "year": 2018,
+    "number": "AB1234CD",
+    "problem": "Двигун не запускається",
+    "price": "4500.00",
+    "type": "engine",
+    "completed": true
+  },
+  {
+    "owner": "Марія",
+    "phone": "0000000001",
+    "age": 25,
+    "brand": "Nissan",
+    "model": "Leaf",
+    "year": 2020,
+    "number": "AB5678CD",
+    "problem": "Несправний зарядний порт",
+    "price": "2800.00",
+    "type": "electrical",
+    "completed": false
+  }
+]

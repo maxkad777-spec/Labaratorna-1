@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoFix · Журнал ремонтів</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <strong class="logo">Auto<span>Fix</span></strong>
+      <span>Автосервіс · Вінниця</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row heading">
+      <h1>Журнал ремонтів</h1>
+      <div class="total">Вартість завершених робіт<strong id="total">—</strong></div>
+    </div>
+    <div class="layout">
+      <form id="order">
+        <div class="row">
+          <h2>Нове замовлення</h2>
+          <button class="link" type="button" id="example">Заповнити приклад</button>
+        </div>
+        <fieldset>
+          <legend>Власник</legend>
+          <label>Ім’я<input name="owner" required maxlength="60" placeholder="Іван"></label>
+          <div class="pair wide">
+            <label>Телефон<input type="tel" name="phone" required maxlength="16"
+              pattern="[+]?[0-9]{10,15}" placeholder="+380000000000" title="10–15 цифр, можна починати з +"></label>
+            <label>Вік<input type="number" name="age" required min="1" max="120" placeholder="30"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Автомобіль</legend>
+          <div class="pair">
+            <label>Марка<input name="brand" placeholder="Toyota" required maxlength="40"></label>
+            <label>Модель<input name="model" placeholder="Camry" required maxlength="40"></label>
+          </div>
+          <div class="pair wide">
+            <label>Номер авто<input name="number" required minlength="2" maxlength="16" placeholder="AB1234CD"></label>
+            <label>Рік<input type="number" name="year" required min="1886" placeholder="2018"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ремонт</legend>
+          <div class="pair">
+            <label>Тип робіт<select name="type">
+              <option value="engine">Двигун</option>
+              <option value="electrical">Електрика</option>
+            </select></label>
+            <label>Вартість, грн<input name="price" type="number" min="0" max="9999999.99" step="0.01" required placeholder="4500"></label>
+          </div>
+          <label>Опис проблеми<input name="problem" required maxlength="300" placeholder="Двигун не запускається"></label>
+        </fieldset>
+        <button class="primary" type="submit">Створити замовлення</button>
+      </form>
+      <section>
+        <div class="row">
+          <h2>Замовлення <span id="count"></span></h2>
+          <button class="link" id="refresh" type="button">Оновити</button>
+        </div>
+        <p id="message" role="status"></p>
+        <div id="orders"></div>
+        <p class="hint">Навчальний режим. Після перезапуску сервера список очиститься.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
